@@ -1,0 +1,75 @@
+rules:
+  - rule_id: P-17
+    topic: data_retention
+    severity: medium
+    description: Data retention clauses must define a clear retention or deletion period.
+    patterns:
+      violation:
+        - "retain data"
+        - "retain personal data"
+        - "as needed"
+      compliant:
+        - "delete retained data within"
+        - "retention period"
+        - "delete data within"
+      uncertain:
+        - "business needs"
+        - "applicable retention policy"
+    reason_templates:
+      violation: The clause allows data retention but does not specify a clear retention or deletion period.
+      compliant: The clause specifies a concrete retention or deletion period.
+      uncertain: The retention language is present but not specific enough for automatic compliance classification.
+    remediation_templates:
+      violation: Add an explicit retention period, such as deleting data within 30 days after contract termination.
+      compliant: No remediation is required for this retention clause.
+      uncertain: Clarify the exact retention or deletion timeline in the clause.
+
+  - rule_id: P-21
+    topic: liability
+    severity: high
+    description: Unlimited or full liability disclaimer is not allowed.
+    patterns:
+      violation:
+        - "not liable"
+        - "no liability"
+        - "not liable for any damages"
+      compliant:
+        - "limited liability"
+        - "liable up to"
+        - "liability cap"
+      uncertain:
+        - "liability shall be"
+        - "applicable terms"
+    reason_templates:
+      violation: The clause removes or overly limits liability in a way that is not allowed by policy.
+      compliant: The clause uses limited liability language, which is generally acceptable.
+      uncertain: The liability clause is present but too ambiguous to classify automatically.
+    remediation_templates:
+      violation: Replace the broad liability disclaimer with scoped and policy-compliant liability language.
+      compliant: No remediation is required for this liability clause.
+      uncertain: Clarify the liability scope, cap, and applicable conditions.
+
+  - rule_id: P-30
+    topic: privacy_notice
+    severity: high
+    description: Documents involving personal data should clearly define privacy notice obligations.
+    patterns:
+      violation:
+        - "missing privacy notice"
+      compliant:
+        - "privacy notice"
+        - "includes privacy notice"
+        - "must provide privacy notice"
+      uncertain:
+        - "personal data"
+        - "personal information"
+        - "data handling"
+        - "internal standards"
+    reason_templates:
+      violation: The document is missing an explicit privacy notice obligation.
+      compliant: The document explicitly includes a privacy notice obligation.
+      uncertain: The document references personal data or personal information, but does not clearly define a privacy notice obligation.
+    remediation_templates:
+      violation: Add an explicit privacy notice clause describing personal data handling obligations.
+      compliant: No remediation is required for this privacy clause.
+      uncertain: Clarify whether a privacy notice must be provided and how personal data obligations are handled.
